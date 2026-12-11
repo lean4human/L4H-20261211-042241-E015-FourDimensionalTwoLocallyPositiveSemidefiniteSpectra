@@ -24,6 +24,30 @@
           "value": "解决本题将判定第一、第二基本对称多项式的不等式是否恰好刻画四维二局部半正定复 Hermitian 矩阵的可实现谱，也就是原文明确提出的最小开放情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Each inequality is inclusive. The input can have repeated, zero or negative entries. An admissible quadruple with sum zero must vanish, and the zero matrix realizes it.",
+        "correspondence": {
+          "conclusion": "There exists a complex Hermitian matrix of order four whose eigenvalues have the prescribed multiplicities and whose principal submatrices of order two are all positive semidefinite.",
+          "correspondence": "The finite coordinate sums give the symmetric polynomials, the unitary orbit encodes the full spectrum, and the real part of the expanded principal-block quadratic form expresses the local condition.",
+          "definitions": "Definition One on page four gives the Hermitian domain and principal-submatrix test. Equation Three defines the elementary symmetric polynomials, and page seven describes the unitary orbit with a prescribed spectrum.",
+          "hypotheses": "The only conditions on the real quadruple are nonnegativity of its first and second elementary symmetric polynomials. Both equalities are allowed, together with negative, repeated and zero eigenvalues.",
+          "reviewer": "site-review-T6B-wr-LOuja8RfbOpsye6bqYw5eRcd7-VrciSu12u8",
+          "scope": "The positive proposition is the sufficiency direction in the specific case asked on page seven. Theorem Two supplies necessity. The conclusion on page seventeen also raises a purity question in dimensions four and higher.",
+          "source_statement": "The final paragraph on page seven before the computational method asks whether every real quadruple satisfying the two displayed inequalities is the spectrum of a four-dimensional two-locally positive semidefinite matrix."
+        },
+        "dependencies": "The correspondence uses the complex Hermitian spectral theorem, the elementary symmetric sums, and the equivalent quadratic-form and principal-submatrix formulations in Definition One.",
+        "domains": "Inputs are real quadruples and witnesses are complex square matrices of order four. The quadratic-form tests use arbitrary complex pairs at distinct row and column indices.",
+        "evidence": {
+          "audit_sha256": "5fcc9adf1b8f9bcb75d777b4a4e57cec6ab3ee128ccff15c6820eab3f68bac7d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "35152c8b286644ff206ea6e831ce8b32bb455d34ae4d0d0d2a298786baaa35cb"
+        },
+        "nonvacuity": "The zero quadruple and the quadruple with one entry equal to one and three entries equal to zero satisfy the two hypotheses. Their diagonal matrices satisfy the required principal-block condition.",
+        "preparer": "site-publication-6c2520258feee99c1a33dd98ea1dea5a1f1ffde6",
+        "reviewer": "site-review-T6B-wr-LOuja8RfbOpsye6bqYw5eRcd7-VrciSu12u8",
+        "source_sha256": "0af85dd5112f0db3835af17544bb1bb30b7983f94440a901065a4abdce2d70a0",
+        "target_digest": "615e41f3f5ba31549ac9efbbcdd4d397624a543722e83506bcf43b90af72a36f"
+      },
       "source": {
         "authors": [
           "Nathaniel Johnston",
@@ -37,7 +61,7 @@
         "revision": "6c2520258feee99c1a33dd98ea1dea5a1f1ffde6",
         "sha256": "0af85dd5112f0db3835af17544bb1bb30b7983f94440a901065a4abdce2d70a0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "615e41f3f5ba31549ac9efbbcdd4d397624a543722e83506bcf43b90af72a36f"
     }
   }

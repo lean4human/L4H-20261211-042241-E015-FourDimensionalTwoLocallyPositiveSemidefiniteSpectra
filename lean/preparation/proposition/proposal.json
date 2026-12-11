@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\lambda=(\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4)\\in\\mathbb R^4$ satisfy",
+      "id": "real-quadruple",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ lam : Fin 4 → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_1(\\lambda)=\\sum_{i=1}^{4}\\lambda_i\\ge 0,\\qquad",
+      "id": "first-symmetric-inequality",
+      "lean_fragment": "    0 ≤ Finset.sum Finset.univ lam →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_2(\\lambda)=\\sum_{1\\le i<j\\le 4}\\lambda_i\\lambda_j\\ge 0.",
+      "id": "second-symmetric-inequality",
+      "lean_fragment": "    0 ≤ Finset.sum Finset.univ (fun i : Fin 4 =>\n      Finset.sum Finset.univ (fun j : Fin 4 =>\n        if i < j then lam i * lam j else 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist a complex Hermitian matrix $X\\in\\mathbb C^{4\\times4}$",
+      "id": "hermitian-matrix",
+      "lean_fragment": "    ∃ X : Matrix (Fin 4) (Fin 4) ℂ,\n      X.IsHermitian ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By the spectral theorem, the prescribed spectrum is equivalent to $X=U\\operatorname{diag}(\\lambda)U^*$ for some unitary matrix $U\\in\\mathbb C^{4\\times4}$ with $U^*U=UU^*=I_4$.",
+      "id": "spectrum-with-multiplicity",
+      "lean_fragment": "      (∃ U : Matrix (Fin 4) (Fin 4) ℂ,\n        U ∈ Matrix.unitaryGroup (Fin 4) ℂ ∧\n          X = U * Matrix.diagonal (fun i => (lam i : ℂ)) * star U) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local positivity condition means that, for every pair of distinct indices $i,j\\in\\{1,2,3,4\\}$ and every $a,b\\in\\mathbb C$,\n$$\n\\begin{pmatrix}\\overline a&\\overline b\\end{pmatrix}\n\\begin{pmatrix}X_{ii}&X_{ij}\\\\X_{ji}&X_{jj}\\end{pmatrix}\n\\begin{pmatrix}a\\\\b\\end{pmatrix}\\ge 0.\n$$\nThis quadratic form is real because $X$ is Hermitian.",
+      "id": "every-principal-pair",
+      "lean_fragment": "      ∀ i j : Fin 4, i ≠ j → ∀ a b : ℂ,\n        0 ≤ (star a * X i i * a + star a * X i j * b +\n          star b * X j i * a + star b * X j j * b).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6c2520258feee99c1a33dd98ea1dea5a1f1ffde6",
+  "reading": {
+    "en": {
+      "contribution": "The statement asks whether nonnegativity of the first two elementary symmetric polynomials is sufficient to realize every such real quadruple as the spectrum of a complex Hermitian matrix with positive semidefinite principal submatrices of order two.",
+      "credit": "Nathaniel Johnston, Shirin Moein, Rajesh Pereira and Sarah Plosker posed the question in the final paragraph of Section Three before its computational subsection. They proved the necessary direction and reported numerical evidence in their first example.",
+      "motivation": "The original authors identified four dimensions with local size two as the first case where their necessary spectral conditions left the existence question open.",
+      "statement": "Let $\\lambda=(\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4)\\in\\mathbb R^4$ satisfy\n$$\nS_1(\\lambda)=\\sum_{i=1}^{4}\\lambda_i\\ge 0,\\qquad\nS_2(\\lambda)=\\sum_{1\\le i<j\\le 4}\\lambda_i\\lambda_j\\ge 0.\n$$\nMust there exist a complex Hermitian matrix $X\\in\\mathbb C^{4\\times4}$ whose eigenvalues, counted with multiplicity, are $\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4$, and whose every two-by-two principal submatrix is positive semidefinite?",
+      "title": "Spectral realization of four-dimensional two-locally positive semidefinite matrices"
+    },
+    "zh": {
+      "contribution": "本题询问第一与第二基本对称多项式均非负的每个实四元组，能否作为某个复厄米矩阵按重数计的谱，且该矩阵的每个二阶主子矩阵均为半正定。",
+      "credit": "Nathaniel Johnston、Shirin Moein、Rajesh Pereira 和 Sarah Plosker 在第三节计算方法小节之前的末段提出此问。他们证明了必要性，并在第一个例子中给出数值证据。",
+      "motivation": "原作者指出，在四维且局部大小为二时，他们得到的必要谱条件首次留下了谱实现的充分性问题。",
+      "statement": "设任意实四元组 $\\lambda=(\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4)\\in\\mathbb R^4$ 满足\n$$\nS_1(\\lambda)=\\sum_{i=1}^{4}\\lambda_i\\ge 0,\\qquad\nS_2(\\lambda)=\\sum_{1\\le i<j\\le 4}\\lambda_i\\lambda_j\\ge 0.\n$$\n是否必然存在复 Hermitian 矩阵 $X\\in\\mathbb C^{4\\times4}$，使其按重数计的四个特征值为 $\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4$，并且每一个二阶主子矩阵均为半正定矩阵？",
+      "title": "四维二局部半正定矩阵的谱实现"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042241-E015-FourDimensionalTwoLocallyPositiveSemidefiniteSpectra",
+  "review_scope": {
+    "boundary_cases": "Each inequality is inclusive. The input can have repeated, zero or negative entries. An admissible quadruple with sum zero must vanish, and the zero matrix realizes it.",
+    "correspondence": {
+      "conclusion": "There exists a complex Hermitian matrix of order four whose eigenvalues have the prescribed multiplicities and whose principal submatrices of order two are all positive semidefinite.",
+      "correspondence": "The finite coordinate sums give the symmetric polynomials, the unitary orbit encodes the full spectrum, and the real part of the expanded principal-block quadratic form expresses the local condition.",
+      "definitions": "Definition One on page four gives the Hermitian domain and principal-submatrix test. Equation Three defines the elementary symmetric polynomials, and page seven describes the unitary orbit with a prescribed spectrum.",
+      "hypotheses": "The only conditions on the real quadruple are nonnegativity of its first and second elementary symmetric polynomials. Both equalities are allowed, together with negative, repeated and zero eigenvalues.",
+      "reviewer": "site-review-T6B-wr-LOuja8RfbOpsye6bqYw5eRcd7-VrciSu12u8",
+      "scope": "The positive proposition is the sufficiency direction in the specific case asked on page seven. Theorem Two supplies necessity. The conclusion on page seventeen also raises a purity question in dimensions four and higher.",
+      "source_statement": "The final paragraph on page seven before the computational method asks whether every real quadruple satisfying the two displayed inequalities is the spectrum of a four-dimensional two-locally positive semidefinite matrix."
+    },
+    "dependencies": "The correspondence uses the complex Hermitian spectral theorem, the elementary symmetric sums, and the equivalent quadratic-form and principal-submatrix formulations in Definition One.",
+    "domains": "Inputs are real quadruples and witnesses are complex square matrices of order four. The quadratic-form tests use arbitrary complex pairs at distinct row and column indices.",
+    "nonvacuity": "The zero quadruple and the quadruple with one entry equal to one and three entries equal to zero satisfy the two hypotheses. Their diagonal matrices satisfy the required principal-block condition.",
+    "preparer": "site-publication-6c2520258feee99c1a33dd98ea1dea5a1f1ffde6",
+    "reviewer": "site-review-T6B-wr-LOuja8RfbOpsye6bqYw5eRcd7-VrciSu12u8",
+    "source_sha256": "0af85dd5112f0db3835af17544bb1bb30b7983f94440a901065a4abdce2d70a0",
+    "target_digest": "615e41f3f5ba31549ac9efbbcdd4d397624a543722e83506bcf43b90af72a36f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nathaniel Johnston",
+      "Shirin Moein",
+      "Rajesh Pereira",
+      "Sarah Plosker"
+    ],
+    "locator": "Section 3, page 7 (printed and PDF page), final paragraph after the proof of Theorem 2 and before Section 3.1. Definition 1 on page 4 and Equations (3) and (4) with Theorem 2 on page 6 give the definitions and hypotheses.",
+    "path": "README.md",
+    "prior_credit": "Johnston, Moein, Pereira and Plosker established the necessity direction in Theorem 2 and proved the converse for the other parameters specified there. They explicitly isolated the four-dimensional, two-local sufficiency question on page 7 and gave a numerical construction in Example 1 on page 9.",
+    "revision": "6c2520258feee99c1a33dd98ea1dea5a1f1ffde6",
+    "sha256": "0af85dd5112f0db3835af17544bb1bb30b7983f94440a901065a4abdce2d70a0"
+  },
+  "source_digest": "0af85dd5112f0db3835af17544bb1bb30b7983f94440a901065a4abdce2d70a0",
+  "sources": {
+    "README.md": {
+      "sha256": "0af85dd5112f0db3835af17544bb1bb30b7983f94440a901065a4abdce2d70a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ lam : Fin 4 → ℝ,\n    0 ≤ Finset.sum Finset.univ lam →\n    0 ≤ Finset.sum Finset.univ (fun i : Fin 4 =>\n      Finset.sum Finset.univ (fun j : Fin 4 =>\n        if i < j then lam i * lam j else 0)) →\n    ∃ X : Matrix (Fin 4) (Fin 4) ℂ,\n      X.IsHermitian ∧\n      (∃ U : Matrix (Fin 4) (Fin 4) ℂ,\n        U ∈ Matrix.unitaryGroup (Fin 4) ℂ ∧\n          X = U * Matrix.diagonal (fun i => (lam i : ℂ)) * star U) ∧\n      ∀ i j : Fin 4, i ≠ j → ∀ a b : ℂ,\n        0 ≤ (star a * X i i * a + star a * X i j * b +\n          star b * X j i * a + star b * X j j * b).re\n",
+    "state": "preparing",
+    "target_digest": "615e41f3f5ba31549ac9efbbcdd4d397624a543722e83506bcf43b90af72a36f"
+  },
+  "target_id": "proposition"
+}
