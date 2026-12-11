@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binder includes zero, repeated and negative entries and arbitrary permutations of the four positions.",
+      "clause": "real-quadruple",
+      "conclusion": "The same universally quantified quadruple supplies the eigenvalues of the matrix whose existence is requested.",
+      "definitions": "The four-element index type records each of the four coordinates of the proposed spectrum.",
+      "dependencies": "The correspondence needs only the indexing of a real quadruple by a four-element set.",
+      "hypotheses": "The domain adds no ordering, sign, distinctness or trace requirement. The following two inequalities give the premises.",
+      "nonvacuity": "The zero quadruple satisfies both inequalities and is an admissible input to the existence claim.",
+      "quantifiers": "The outer binder ranges over all functions from four indices to the real numbers, equivalent to all ordered real quadruples.",
+      "scope_and_credit": "The original authors explicitly select four dimensions and local size two on page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. If the coordinate sum vanishes, the second premise forces the quadruple to vanish as well.",
+      "clause": "first-symmetric-inequality",
+      "conclusion": "The nonnegative sum is an input premise for the existence of a matrix with the prescribed complete spectrum.",
+      "definitions": "The first elementary symmetric polynomial is the sum of the four coordinates by equation Three.",
+      "dependencies": "The correspondence uses the finite sum over the four-element index type and the real order.",
+      "hypotheses": "The coordinate sum is bounded below by zero, as prescribed by the first inequality.",
+      "nonvacuity": "The quadruple with a single one and three zeros satisfies both premises and has sum one.",
+      "quantifiers": "For each input quadruple, the first premise sums the values over all four indices.",
+      "scope_and_credit": "Theorem Two establishes necessity. Its sufficiency for this dimension and local size is asked on page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is included and the values at distinct indices may coincide or have either sign.",
+      "clause": "second-symmetric-inequality",
+      "conclusion": "Both nonnegativity premises precede the conclusion asking for the matrix witness.",
+      "definitions": "The second elementary symmetric polynomial is the sum of the six products at distinct increasing indices.",
+      "dependencies": "The strict order on the index type implements the pair condition in equation Three on page six.",
+      "hypotheses": "Equal or decreasing index pairs contribute zero, and the real sum of the included products must be nonnegative.",
+      "nonvacuity": "Two coordinates equal to one and two zeros give a positive second sum. A single one gives zero.",
+      "quantifiers": "The sum ranges over both indices, using each strictly increasing pair exactly once.",
+      "scope_and_credit": "Theorem Two supplies the necessary conditions and the page seven paragraph asks whether they suffice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Hermitian symmetry allows zero and singular matrices, including matrices with negative eigenvalues.",
+      "clause": "hermitian-matrix",
+      "conclusion": "The Hermitian conjunct applies to the same matrix as the prescribed spectrum and local positivity.",
+      "definitions": "A Hermitian matrix equals its conjugate transpose and belongs to the domain of Definition One.",
+      "dependencies": "The correspondence uses the standard Hermitian predicate for complex square matrices.",
+      "hypotheses": "The witness occurs after both spectral hypotheses, and Hermitian symmetry is required of that witness.",
+      "nonvacuity": "The zero matrix is a Hermitian witness for the zero quadruple, using the identity for its unitary witness.",
+      "quantifiers": "For each admissible quadruple the conclusion asks for a complex square matrix of order four.",
+      "scope_and_credit": "Definition One gives the Hermitian domain, and the final paragraph before the computational section fixes the order at four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated, zero and negative diagonal entries all retain their multiplicity under unitary conjugation.",
+      "clause": "spectrum-with-multiplicity",
+      "conclusion": "Conjugation assigns the four diagonal values as the four eigenvalues with their multiplicities.",
+      "definitions": "The diagonal contains all four real values coerced to complex numbers. The matrix star takes the conjugate transpose.",
+      "dependencies": "The complex Hermitian spectral theorem and the orbit description on page seven give the spectrum equivalence.",
+      "hypotheses": "Unitary membership constrains the spectrum witness. The input quadruple has the two symmetric-polynomial conditions.",
+      "nonvacuity": "For the zero quadruple the identity is unitary and conjugates the zero diagonal to the zero matrix.",
+      "quantifiers": "There is a unitary witness linking the full real diagonal to the same matrix asserted to exist.",
+      "scope_and_credit": "The original authors use precisely this unitary orbit as their set of matrices with prescribed spectrum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coordinates and equality are allowed. Reversing the index order repeats the same block condition.",
+      "clause": "every-principal-pair",
+      "conclusion": "The real part is nonnegative for every test vector, expressing positive semidefiniteness of each principal block of order two.",
+      "definitions": "The four summands expand the conjugate row times the principal block times the column in the manuscript.",
+      "dependencies": "Parts b and c of Definition One give the equivalence between quadratic-form tests and principal-submatrix positivity.",
+      "hypotheses": "The distinct-index guard selects principal pairs and Hermitian symmetry makes each quadratic value real.",
+      "nonvacuity": "There are six unordered principal pairs, and the zero matrix gives equality on every pair and test vector.",
+      "quantifiers": "Every distinct pair and every pair of complex test coordinates are quantified for that same matrix.",
+      "scope_and_credit": "The local size two condition from Definition One is applied to the spectrum question posed on page seven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "35152c8b286644ff206ea6e831ce8b32bb455d34ae4d0d0d2a298786baaa35cb",
+  "repository": "lean4human/L4H-20261211-042241-E015-FourDimensionalTwoLocallyPositiveSemidefiniteSpectra",
+  "reviewer_operation": "site-review-T6B-wr-LOuja8RfbOpsye6bqYw5eRcd7-VrciSu12u8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page seven explicitly asks whether the two nonnegative symmetric sums suffice for every real quadruple to be the spectrum of a four-dimensional two-locally positive semidefinite Hermitian matrix. The six clauses account for the universal input, both premises, the matrix witness, the prescribed spectrum with multiplicities, and the positive semidefiniteness of each principal submatrix of order two. Definition One on page four, equations Three and Four on page six, and the unitary description on page seven identify all definitions used. The conclusion on page seventeen discusses the purity bound in dimensions four and higher. The fixed counterexample there has dimension five.",
+  "source_digest": "0af85dd5112f0db3835af17544bb1bb30b7983f94440a901065a4abdce2d70a0",
+  "target_id": "proposition"
+}
